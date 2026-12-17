@@ -470,7 +470,7 @@ function SparkCardImpl({
           {onSelect ? (
             // Stretched link: this button's ::after covers the whole card (overview.css), so the card
             // is clickable without being a button that contains buttons.
-            <AppLink href={idToPath(spark.id)} className="ov-sc__link" onNavigate={() => onSelect(spark.id)} title={spark.lanIp ? `${t("card.openSpark", { name: spark.name })} · ${spark.lanIp}` : t("card.openSpark", { name: spark.name })}>
+            <AppLink href={idToPath(spark.id)} className="ov-sc__link" onNavigate={() => onSelect(spark.id)} title={t("card.openSpark", { name: spark.name })}>
               {spark.name}
             </AppLink>
           ) : (
@@ -479,7 +479,6 @@ function SparkCardImpl({
         </h3>
         <PlatformBadge spark={spark} />
         <Tag className="tag--role" tone={role === "head" ? "acc" : "neutral"} title={roleTitle}>{roleText}</Tag>
-        {spark.lanIp ? <span className="ov-sc__ip mono">{spark.lanIp}</span> : null}
       </div>
 
       {online ? <HealthChips findings={spark.health} /> : null}
